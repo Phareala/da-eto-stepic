@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Будешь моей валентинкой?</title>
+    <style>
+        body {
+            background-color: #ffc0cb;
+            /* Pink background */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            /* Keep "No" button inside */
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+        }
+
+        img {
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #yes-btn {
+            background-color: #4caf50;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        #yes-btn:hover {
+            background-color: #45a049;
+            transform: scale(1.1);
+        }
+
+        #no-btn {
+            background-color: #f44336;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            position: relative;
+            /* Starts relative, becomes absolute/fixed when moved */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Ты будешь моей валентинкой?</h1>
+        <img src="https://img1.picmix.com/output/pic/normal/4/1/3/4/9684314_30899.gif" alt="Cute Valentine Cat">
+
+        <div class="buttons">
+            <button id="yes-btn" onclick="acceptValentine()">ДА</button>
+            <button id="no-btn" onmouseover="moveButton()">НЕТ</button>
+        </div>
+    </div>
+
+    <script>
+        let scaleFactor = 1;
+
+        function moveButton() {
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+
+            // Use fixed position to ensure coordinates are relative to the viewport
+            if (noBtn.style.position !== 'fixed') {
+                noBtn.style.position = 'fixed';
+            }
+
+            // Calculate random position within viewport with safety padding
+            const padding = 20;
+            const maxWidth = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight - padding;
+
+            // Ensure we don't get negative values and keep within bounds
+            const randomX = Math.max(padding, Math.random() * maxWidth);
+            const randomY = Math.max(padding, Math.random() * maxHeight);
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // Make "Yes" button bigger
+            scaleFactor += 0.2;
+            yesBtn.style.transform = `scale(${scaleFactor})`;
+
+            // Optional: change text or padding
+            let currentFontSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentFontSize * 1.1) + 'px';
+        }
+
+        function acceptValentine() {
+            document.body.innerHTML = `
+                <div style="text-align: center;">
+                    <h1 style="font-size: 4rem; color: #d32f2f;">Ура!!! Я так и знал! ❤️</h1>
+                    <img src="https://placekitten.com/500/500" style="max-width: 400px; border-radius: 20px;">
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>
